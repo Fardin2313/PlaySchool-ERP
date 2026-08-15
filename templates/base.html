@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}🌈 PlaySchool{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="role-{{ session.get('role','guest') }}">
+
+{% if session.get('user_id') %}
+<!-- SIDEBAR NAV -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon">🎒</div>
+        <div>
+            <div class="brand-name">PlaySchool</div>
+            <div class="brand-sub">Learning Hub</div>
+        </div>
+    </div>
+
+    <div class="sidebar-user">
+        <div class="user-avatar">{{ current_user.name[0].upper() if current_user else '?' }}</div>
+        <div>
+            <div class="user-name">{{ current_user.name if current_user else '' }}</div>
+            <div class="user-badge {{ session.get('role') }}">{{ session.get('role','').capitalize() }}{% if current_user and current_user.class_level %} · {{ current_user.class_level.upper() }}{% endif %}</div>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-item {% if request.endpoint=='admin_dashboard' %}active{% endif %}">
+            <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="{{ url_for('admin_users') }}" class="nav-item {% if request.endpoint=='admin_users' %}active{% endif %}">
+            <span class="nav-icon">👥</span> Manage Users
+        </a>
+        <a href="{{ url_for('admin_reports') }}" class="nav-item {% if request.endpoint=='admin_reports' %}active{% endif %}">
+            <span class="nav-icon">📈</span> Reports
+        </a>
+        <a href="{{ url_for('admin_announcement') }}" class="nav-item {% if request.endpoint=='admin_announcement' %}active{% endif %}">
+            <span class="nav-icon">📢</span> Announcements
+        </a>
+
+        {% elif session.get('role') == 'teacher' %}
+        <a href="{{ url_for('teacher_dashboard') }}" class="nav-item {% if request.endpoint=='teacher_dashboard' %}active{% endif %}">
+            <span class="nav-icon">🏠</span> Dashboard
+        </a>
+        <a href="{{ url_for('teacher_homework') }}" class="nav-item {% if 'homework' in request.endpoint %}active{% endif %}">
+            <span class="nav-icon">📝</span> Homework
+        </a>
+        <a href="{{ url_for('teacher_progress') }}" class="nav-item {% if request.endpoint=='teacher_progress' %}active{% endif %}">
+            <span class="nav-icon">📊</span> Student Progress
+        </a>
+        <a href="{{ url_for('weekly_report') }}" class="nav-item {% if request.endpoint=='weekly_report' %}active{% endif %}">
+            <span class="nav-icon">📅</span> Weekly Report
+        </a>
+
+        {% elif session.get('role') == 'student' %}
+        <a href="{{ url_for('student_dashboard') }}" class="nav-item {% if request.endpoint=='student_dashboard' %}active{% endif %}">
+            <span class="nav-icon">🏠</span> My Home
+        </a>
+        <a href="{{ url_for('student_homework') }}" class="nav-item {% if 'homework' in request.endpoint %}active{% endif %}">
+            <span class="nav-icon">📚</span> Homework
+        </a>
+        <a href="{{ url_for('student_games') }}" class="nav-item {% if request.endpoint=='student_games' %}active{% endif %}">
+            <span class="nav-icon">🎮</span> Fun Games
+        </a>
+        <a href="{{ url_for('student_progress') }}" class="nav-item {% if request.endpoint=='student_progress' %}active{% endif %}">
+            <span class="nav-icon">⭐</span> My Progress
+        </a>
+        {% endif %}
+    </nav>
+
+    <a href="{{ url_for('logout') }}" class="sidebar-logout">
+        <span>🚪</span> Logout
+    </a>
+</div>
+
+<!-- MOBILE TOPBAR -->
+<div class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-brand">🎒 PlaySchool</div>
+    <div class="topbar-user">{{ session.get('name','')[:10] }}</div>
+</div>
+
+<div class="main-content" id="main-content">
+{% else %}
+<div class="main-content full-width">
+{% endif %}
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for cat, msg in messages %}
+        <div class="flash flash-{{ cat }}">
+            {% if cat == 'success' %}✅{% elif cat == 'danger' %}❌{% elif cat == 'warning' %}⚠️{% else %}ℹ️{% endif %}
+            {{ msg }}
+            <button onclick="this.parentElement.remove()">×</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

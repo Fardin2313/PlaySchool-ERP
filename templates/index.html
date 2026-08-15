@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}🌈 PlaySchool - Welcome!{% endblock %}
+{% block content %}
+<div class="landing">
+    <div class="landing-hero">
+        <div class="floating-emojis">
+            <span class="fe fe1">🌟</span><span class="fe fe2">🎨</span>
+            <span class="fe fe3">📚</span><span class="fe fe4">🎮</span>
+            <span class="fe fe5">🌈</span><span class="fe fe6">🎒</span>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🎓 Smart Learning for Little Stars</div>
+            <h1 class="hero-title">Welcome to <span class="highlight">PlaySchool</span> Hub!</h1>
+            <p class="hero-sub">A fun, colorful place where Nursery, LKG & UKG kids learn, play, and grow every day! 🌱</p>
+            <div class="hero-btns">
+                <a href="{{ url_for('login') }}" class="btn-primary-big">🚀 Login Now</a>
+                <a href="{{ url_for('register') }}" class="btn-outline-big">✨ New? Register!</a>
+            </div>
+        </div>
+        <div class="hero-art">🎒</div>
+    </div>
+
+    <div class="landing-features">
+        <div class="feat-card">
+            <div class="feat-icon">👨‍🏫</div>
+            <h3>For Teachers</h3>
+            <p>Assign homework, upload learning videos, grade submissions, and track every child's progress!</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">🧒</div>
+            <h3>For Students</h3>
+            <p>Submit homework, play fun games, earn stars, and see your amazing progress every week!</p>
+        </div>
+        <div class="feat-card">
+            <div class="feat-icon">👑</div>
+            <h3>For Admin</h3>
+            <p>Manage teachers and students, view complete school reports, and post announcements!</p>
+        </div>
+    </div>
+
+    <div class="landing-classes">
+        <div class="class-badge nursery">🌸 Nursery</div>
+        <div class="class-badge lkg">🌼 LKG</div>
+        <div class="class-badge ukg">🌻 UKG</div>
+    </div>
+</div>
+{% endblock %}
